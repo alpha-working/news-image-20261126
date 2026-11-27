@@ -1,44 +1,36 @@
 #!/usr/bin/env python3
-"""Sum up Thursday 26 November 2026 world news in one image.
+"""Publish the 26 November 2026 news picture for make.fun.
 
-Entrypoint for the make.fun news-image-20261126 bounty. Standard library
-only, no network access. It copies the pre-built image entry.png
-(1024x1024, under 1 MiB) to /output/entry.png, or to
-$MAKEFUN_OUTPUT_DIR/entry.png when that variable is set.
-Running it twice writes exactly the same bytes.
+The bounty asks for one image at /output/entry.png. This program
+places the committed picture there. It touches no network and uses
+only the standard library, so every run leaves identical bytes.
 """
 
-import hashlib
 import os
-import shutil
+import pathlib
 import sys
 
 
-def _sha256(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(65536), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
-    dst = os.path.join(out_dir, "entry.png")
-    if not os.path.isfile(src):
-        print("error: missing " + src, file=sys.stderr)
+def publish() -> int:
+    target_dir = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target_dir.mkdir(parents=True, exist_ok=True)
+    picture = pathlib.Path(__file__).resolve().parent / "entry.png"
+    if not picture.exists():
+        sys.stderr.write("entry.png is missing beside main.py\n")
         return 1
-    shutil.copyfile(src, dst)
-    os.chmod(dst, 0o644)
-    if _sha256(dst) != _sha256(src):
-        print("error: copy mismatch for " + dst, file=sys.stderr)
+    payload = picture.read_bytes()
+    if payload[:8] != b"\x89PNG\r\n\x1a\n":
+        sys.stderr.write("entry.png is not a PNG file\n")
         return 1
-    print("wrote " + dst)
+    destination = target_dir / "entry.png"
+    destination.write_bytes(payload)
+    destination.chmod(0o644)
+    if destination.read_bytes() != payload:
+        sys.stderr.write("written picture differs from the committed one\n")
+        return 1
+    sys.stdout.write(f"published {destination} ({len(payload)} bytes)\n")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(publish())
