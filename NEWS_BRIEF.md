@@ -37,14 +37,15 @@ Every story below was first reported on 26 Nov 2026 (UTC stamps in brackets).
 22. UK net migration falls to 77,000, lowest since 1997 (26 Nov). Europe / Society.
 23. Congo Ebola passes 12,000 cases (26 Nov). Africa / Health.
 24. Duran Duran guitarist Andy Taylor dies at 65 (26 Nov). World / Culture.
+25. Spain announces snap vote for Sunday 29 Nov (26 Nov). Europe / Politics.
 
 ## Date-check exclusions (other days, not shown as 26 Nov news)
 - US tariff proposal itself (25 Nov) — only the 26 Nov backlash is shown.
 - Ras Tanura refinery strike claims (25 Nov) — only 26 Nov Jazan hit shown.
 - SpaceX 1M-satellite FCC authorisation (25 Nov) — excluded.
-- Spain snap vote is announced 26 Nov for Sunday 29 Nov — announcement only.
+- Spain snap vote itself is Sunday 29 Nov — only the 26 Nov announcement is shown.
 
 ## Design lesson applied (25 Nov final collapse)
-24 stories, not 39. Lead headlines 26px+, card headlines 19px+, briefs 14px bold.
+25 stories, not 39. Lead headlines 24px+, card headlines 19px+, briefs 16px bold.
 No micro-text layer: if it cannot read at 256px, it is cut. Date named in the
 masthead in large type; date-check kept as a plain footer note, not a meta panel.
