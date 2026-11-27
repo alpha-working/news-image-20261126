@@ -15,8 +15,10 @@ for the make.fun bounty `news-image-20261126`.
 (Russia's 113-drone attack on Ukraine, Israel's threat to displace one
 million in Gaza, two tankers mined at Hormuz), ten numbered cards, and
 eleven briefs — across Europe, the Middle East, Asia, Africa, the
-Americas and world culture. A key-numbers strip and a region strip sit
-under the masthead; the footer records the date check.
+Americas and world culture. A key-numbers strip, a region strip, a
+field-count strip and a UTC first-reported timeline sit under the
+masthead; lead and card badges carry their first-reported UTC times,
+and the footer records the date check.
 
 ## How it runs
 
